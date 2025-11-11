@@ -1,0 +1,19 @@
+---
+- hosts: webservers
+
+  tasks:
+  - name: Add to dockerfile
+    lineinfile: 
+      path: "/home/devasc/Documents/ansible-project/Dockerfile"
+      line: |
+        FROM httpd:alpine
+        COPY ./hello_world_website/index.html /usr/local/apache2/htdocs/
+        EXPOSE 80
+        CMD ["httpd-foreground"]
+
+  - name: Build Dockerfile
+    command: docker build -t website /home/devasc/Documents/ansible-project/
+
+  - name: Run Dockerfile
+    command: docker run -t -d -p 8088:80 --name helloworld website
+
